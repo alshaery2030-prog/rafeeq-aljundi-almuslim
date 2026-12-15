@@ -1,0 +1,13 @@
+
+{
+  "name": "رفيق الجندي المسلم",
+  "short_name": "رفيق الجندي",
+  "description": "تطبيق إسلامي للتذكير والقرآن والأذكار والأدعية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14532d"
+}
