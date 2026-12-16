@@ -1,22 +1,23 @@
-
 {
   "name": "رفيق الجندي المسلم",
   "short_name": "رفيق الجندي",
-  "description": "تطبيق إسلامي للتذكير والقرآن والأذكار والأدعية",
-  "lang": "ar",
-  "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#14532d",
-"icons": [
-  {{
-  "src": "./file_00000000a5288211aafba65d50a1f461~2.jpg",
-  "sizes": "512x512",
-  "type": "image/jpeg",
-  "purpose": "any"
-}
-  }
-]
+  "background_color": "#f3f6f2",
+  "theme_color": "#123d32",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./1797430188943.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "./1797430188943.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
 }
