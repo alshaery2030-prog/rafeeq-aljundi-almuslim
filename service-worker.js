@@ -1,9 +1,10 @@
-
 const CACHE_NAME = "rafeeq-aljundi-v1";
 
 const FILES = [
   "./",
-  "./index.html"
+  "./index.html",
+  "./manifest.json",
+  "./1797430188943.jpg"
 ];
 
 self.addEventListener("install", event => {
@@ -33,7 +34,7 @@ self.addEventListener("fetch", event => {
   event.respondWith(
     caches.match(event.request).then(cached => {
       return cached || fetch(event.request).then(response => {
-        if (response.ok) {
+        if (response && response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache =>
             cache.put(event.request, copy)
@@ -44,3 +45,4 @@ self.addEventListener("fetch", event => {
     }).catch(() => caches.match("./index.html"))
   );
 });
+
