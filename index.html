@@ -110,6 +110,34 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .offline-quran-box {
+      background: #f2f8f4;
+      border: 1px solid #cbe0d3;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .offline-quran-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .offline-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #dce9e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .offline-bar-fill {
+      height: 100%;
+      background: #17634b;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
     .item-box {
       background: #f7faf8;
       border-radius: 12px;
@@ -252,6 +280,10 @@
     }
     button:hover {
       background: #124d3a;
+    }
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
     button.secondary-btn {
       background: #e7f0ea;
@@ -409,6 +441,8 @@
 
     let currentAdhkarSubTab = "morning";
     let dailyProgress = loadDailyProgress();
+    let isDownloadingAllSurahs = false;
+    let cancelQuranBulkDownload = false;
 
     function getTodayKey() {
       const now = new Date();
@@ -966,6 +1000,99 @@
         .toLowerCase();
     }
 
+    function getCachedSurahsCount() {
+      let count = 0;
+      for (let i = 1; i <= 114; i++) {
+        if (localStorage.getItem("quran_surah_uthmani_" + i)) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    function updateOfflineQuranStatus(statusText) {
+      const savedCount = getCachedSurahsCount();
+      const pct = Math.round((savedCount / 114) * 100);
+      const countEl = document.getElementById("cachedSurahsCount");
+      const barEl = document.getElementById("offlineBarFill");
+      const noteEl = document.getElementById("offlineDownloadNote");
+      const btnEl = document.getElementById("downloadAllSurahsBtn");
+      const stopBtnEl = document.getElementById("stopDownloadAllBtn");
+
+      if (countEl) {
+        countEl.textContent = savedCount + " / 114 سورة محفوظة";
+      }
+      if (barEl) {
+        barEl.style.width = pct + "%";
+      }
+      if (noteEl && statusText) {
+        noteEl.textContent = statusText;
+      }
+      if (btnEl) {
+        btnEl.disabled = isDownloadingAllSurahs || savedCount === 114;
+        btnEl.textContent = savedCount === 114
+          ? "✓ تم حفظ المصحف كاملاً على جهازك"
+          : (isDownloadingAllSurahs ? "جاري تحميل السور..." : "تحميل وحفظ المصحف كاملاً (114 سورة)");
+      }
+      if (stopBtnEl) {
+        stopBtnEl.style.display = isDownloadingAllSurahs ? "inline-block" : "none";
+      }
+    }
+
+    async function downloadAllSurahsOffline() {
+      if (isDownloadingAllSurahs) return;
+      isDownloadingAllSurahs = true;
+      cancelQuranBulkDownload = false;
+      updateOfflineQuranStatus("بدأ التحميل لحفظ السور المتبقية للعمل بدون إنترنت...");
+
+      let failedCount = 0;
+
+      for (let i = 1; i <= 114; i++) {
+        if (cancelQuranBulkDownload) {
+          updateOfflineQuranStatus("تم إيقاف التحميل مؤقتاً. يمكنك الاستكمال في أي وقت.");
+          break;
+        }
+
+        const cacheKey = "quran_surah_uthmani_" + i;
+        if (localStorage.getItem(cacheKey)) {
+          continue;
+        }
+
+        updateOfflineQuranStatus("جاري تحميل وحفظ سورة " + surahsList[i - 1] + " (" + i + " من 114)...");
+
+        try {
+          const res = await fetch("https://api.alquran.cloud/v1/surah/" + i + "/quran-uthmani");
+          if (!res.ok) throw new Error("HTTP error");
+          const json = await res.json();
+          if (!json || !json.data || !Array.isArray(json.data.ayahs)) {
+            throw new Error("Invalid payload");
+          }
+          localStorage.setItem(cacheKey, JSON.stringify(json.data));
+          updateOfflineQuranStatus("تم حفظ سورة " + surahsList[i - 1] + " (" + getCachedSurahsCount() + " / 114)");
+        } catch (err) {
+          failedCount++;
+          updateOfflineQuranStatus("تعذر تحميل سورة " + surahsList[i - 1] + " — تحقق من الاتصال أو سعة التخزين.");
+        }
+      }
+
+      isDownloadingAllSurahs = false;
+      const finalCount = getCachedSurahsCount();
+
+      if (!cancelQuranBulkDownload) {
+        if (finalCount === 114) {
+          updateOfflineQuranStatus("اكتمل حفظ جميع سور القرآن الكريم (114 سورة) على جهازك للعمل بدون إنترنت.");
+        } else {
+          updateOfflineQuranStatus("تم حفظ " + finalCount + " من 114 سورة. اضغط زر التحميل مجدداً لاستكمال البقية عند توفر الشبكة.");
+        }
+      } else {
+        updateOfflineQuranStatus("تم إيقاف التحميل مؤقتاً عند " + finalCount + " من 114 سورة.");
+      }
+    }
+
+    function stopBulkQuranDownload() {
+      cancelQuranBulkDownload = true;
+    }
+
     function buildSurahOptions(matches, preferredNum) {
       return matches.map(function(item) {
         const selected = item.number === preferredNum ? " selected" : "";
@@ -982,6 +1109,15 @@
       const contentBox = document.getElementById("content");
       contentBox.innerHTML =
         '<h2>القرآن الكريم - المصحف الكامل</h2>' +
+        '<div class="offline-quran-box">' +
+          '<div class="offline-quran-top">' +
+            '<button type="button" id="downloadAllSurahsBtn" onclick="downloadAllSurahsOffline()">تحميل وحفظ المصحف كاملاً (114 سورة)</button>' +
+            '<button type="button" id="stopDownloadAllBtn" class="secondary-btn" style="display:none;" onclick="stopBulkQuranDownload()">إيقاف مؤقت</button>' +
+            '<span class="repeat-badge" id="cachedSurahsCount">0 / 114 سورة محفوظة</span>' +
+          '</div>' +
+          '<div class="offline-bar-wrap"><div class="offline-bar-fill" id="offlineBarFill"></div></div>' +
+          '<div class="status-note" id="offlineDownloadNote" style="text-align:right; margin-top:8px;">احفظ جميع السور مرة واحدة بوجود الإنترنت لتعمل معك لاحقاً في وضع الطيران.</div>' +
+        '</div>' +
         '<div class="quran-search-row">' +
           '<input type="text" id="surahSearchInput" placeholder="ابحث باسم السورة أو رقمها (مثال: الكهف أو 18)..." oninput="filterSurahs()">' +
           '<button type="button" class="secondary-btn" onclick="clearSurahSearch()">مسح</button>' +
@@ -993,6 +1129,7 @@
         '</div>' +
         '<div id="surahDisplay"><div class="status-note">جاري تحميل السورة...</div></div>';
 
+      updateOfflineQuranStatus();
       contentBox.scrollIntoView({ behavior: "smooth", block: "start" });
       loadSurah(savedSurah);
     }
@@ -1101,12 +1238,13 @@
         }
 
         localStorage.setItem(cacheKey, JSON.stringify(json.data));
+        updateOfflineQuranStatus();
         renderSurahVerses(json.data, false);
       } catch (err) {
         display.innerHTML =
           '<div class="item-box">' +
             '<div class="item-title">تعذر تحميل السورة حالياً</div>' +
-            '<div>يرجى التحقق من اتصال الإنترنت لتحميل السورة لأول مرة، علماً أن السور التي تفتحها تُحفظ تلقائياً للعودة إليها لاحقاً.</div>' +
+            '<div>يرجى التحقق من اتصال الإنترنت لتحميل السورة لأول مرة، أو استخدام زر «تحميل وحفظ المصحف كاملاً» أعلاه عند توفر الشبكة.</div>' +
           '</div>';
       }
     }
