@@ -20,58 +20,89 @@
     header {
       background: #123d32;
       color: white;
-      padding: 30px 18px;
+      padding: 24px 18px;
       text-align: center;
-      border-radius: 0 0 25px 25px;
+      border-radius: 0 0 22px 22px;
     }
-    header h1 { margin: 5px; font-size: 25px; }
-    header p { color: #d6e7dc; }
-    main { padding: 18px; max-width: 600px; margin: auto; }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; color: #d6e7dc; font-size: 14px; }
+    main { padding: 18px; max-width: 640px; margin: auto; }
     .welcome {
       background: white;
       padding: 18px;
       border-radius: 16px;
       margin-bottom: 20px;
       text-align: center;
+      box-shadow: 0 2px 8px #0000000d;
     }
-    h2 { font-size: 19px; }
+    .welcome h2 { margin-top: 0; font-size: 19px; color: #123d32; }
+    .welcome p { margin: 6px 0; line-height: 1.7; }
+    h2.section-title { font-size: 19px; margin: 10px 0 14px; color: #123d32; }
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
     .card {
       background: white;
-      padding: 20px 10px;
+      padding: 18px 12px;
       border-radius: 15px;
       text-align: center;
       box-shadow: 0 2px 8px #00000010;
       cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid #e4ece6;
     }
-    .card .emoji { font-size: 30px; }
-    .card h3 { font-size: 15px; }
-    button {
-      background: #17634b;
-      color: white;
-      border: 0;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px #00000018;
     }
+    .card .emoji { font-size: 30px; margin-bottom: 8px; }
+    .card h3 { margin: 0; font-size: 15px; color: #18352b; }
     #content {
       background: white;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 15px;
-      line-height: 2;
+      padding: 22px;
+      margin-top: 22px;
+      border-radius: 16px;
+      line-height: 1.9;
+      text-align: right;
+      box-shadow: 0 2px 10px #00000010;
+      border-right: 5px solid #17634b;
+    }
+    #content h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #123d32;
       text-align: center;
     }
-    footer { text-align: center; padding: 25px; color: #60766a; }
+    .item-box {
+      background: #f7faf8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #e2ece5;
+    }
+    .item-title {
+      font-weight: bold;
+      color: #17634b;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #60766a;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <div style="text-align:center; padding:10px;">
+  <header>
+    <h1>رفيق الجندي المسلم</h1>
+    <p>سكينة القلب وذكر الله في كل حال</p>
+  </header>
+
+  <div style="text-align:center; padding:12px 18px 0;">
     <img src="./1797430188943.jpg"
          alt="رفيق الجندي المسلم"
          style="width:100%; max-width:500px; height:auto; display:block; margin:auto; border-radius:15px;">
@@ -80,33 +111,33 @@
   <main>
     <div class="welcome">
       <h2>السلام عليكم ورحمة الله وبركاته</h2>
-      <p>أهلاً بك في رفيق الجندي المسلم</p>
-      <p>اجعل ذكر الله رفيقك في كل وقت.</p>
+      <p>أهلاً بك في <strong>رفيق الجندي المسلم</strong>.</p>
+      <p>اجعل ذكر الله زادك اليومي وطمأنينة قلبك في كل وقت ومكان.</p>
     </div>
 
-    <h2>أقسام التطبيق</h2>
+    <h2 class="section-title">أقسام التطبيق</h2>
     <div class="grid">
-      <div class="card" onclick="show('الأذكار','سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.')">
+      <div class="card" onclick="showSection('adhkar')">
         <div class="emoji">📿</div>
         <h3>الأذكار</h3>
       </div>
-      <div class="card" onclick="show('القرآن الكريم','القرآن الكريم نور القلوب وشفاء الصدور.')">
+      <div class="card" onclick="showSection('quran')">
         <div class="emoji">📖</div>
         <h3>القرآن الكريم</h3>
       </div>
-      <div class="card" onclick="show('الأدعية','اللهم احفظنا بحفظك، واكتب لنا الخير والتوفيق.')">
+      <div class="card" onclick="showSection('duas')">
         <div class="emoji">🤲</div>
         <h3>الأدعية</h3>
       </div>
-      <div class="card" onclick="show('الصلاة','حافظ على الصلوات في أوقاتها.')">
+      <div class="card" onclick="showSection('prayer')">
         <div class="emoji">🕌</div>
         <h3>مواقيت الصلاة</h3>
       </div>
-      <div class="card" onclick="show('السيرة النبوية','تعرف على سيرة النبي محمد صلى الله عليه وسلم.')">
+      <div class="card" onclick="showSection('seerah')">
         <div class="emoji">🌟</div>
         <h3>السيرة النبوية</h3>
       </div>
-      <div class="card" onclick="show('التذكير اليومي','لا تنس ذكر الله في كل أحوالك.')">
+      <div class="card" onclick="showSection('reminder')">
         <div class="emoji">🔔</div>
         <h3>التذكير اليومي</h3>
       </div>
@@ -114,7 +145,10 @@
 
     <div id="content">
       <h2>رسالة اليوم</h2>
-      <p>ألا بذكر الله تطمئن القلوب.</p>
+      <div class="item-box">
+        <div class="item-title">طمأنينة الذاكرين</div>
+        <div>بذكر الله يطمئن القلب ويهدأ الفؤاد، فاحرص على وردك اليومي مهما اشتدت المشاغل.</div>
+      </div>
     </div>
   </main>
 
@@ -123,10 +157,127 @@
   </footer>
 
   <script>
-    function show(title, text) {
-      document.getElementById('content').innerHTML =
-        '<h2>' + title + '</h2><p>' + text + '</p>';
-      window.scrollTo(0, document.body.scrollHeight);
+    const sectionsData = {
+      adhkar: {
+        title: "الأذكار اليومية",
+        items: [
+          {
+            subtitle: "ذكر الصباح والمساء",
+            text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير."
+          },
+          {
+            subtitle: "تسبيح وتحميد وتكبير",
+            text: "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر؛ كلمات خفيفة على اللسان ثقيلة في الميزان."
+          },
+          {
+            subtitle: "الاستغفار وطلب المغفرة",
+            text: "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه؛ مفتاح للرزق وتفريج الهموم."
+          }
+        ]
+      },
+      quran: {
+        title: "القرآن الكريم",
+        items: [
+          {
+            subtitle: "الورد اليومي المنتظم",
+            text: "اجعل لك صفحات ثابتة تتلوها كل يوم، فقليل دائم خير من كثير منقطع، والقرآن نور في الدنيا وذخر في الآخرة."
+          },
+          {
+            subtitle: "التدبر والعمل",
+            text: "اقرأ بتأنٍ وتدبر، واسأل الله الهداية والفهم، واجعل ما تقرؤه حاضراً في أخلاقك ومعاملاتك."
+          },
+          {
+            subtitle: "الاستماع عند الانشغال",
+            text: "إذا لم يتيسر لك القراءة في لحظة ما، فاستمع إلى آيات من كتاب الله بإنصات وخشوع."
+          }
+        ]
+      },
+      duas: {
+        title: "الأدعية الجامعة",
+        items: [
+          {
+            subtitle: "دعاء الحفظ والسلامة",
+            text: "اللهم احفظنا بحفظك، واكلأنا برعايتك، واجعلنا في كنفك وأمانك أينما كنا."
+          },
+          {
+            subtitle: "دعاء السكينة والثبات",
+            text: "اللهم أفرغ علينا صبراً، وثبّت أقدامنا، وارزقنا قلباً مطمئناً ولساناً ذاكراً."
+          },
+          {
+            subtitle: "دعاء التوفيق والرشاد",
+            text: "اللهم وفقنا لما تحب وترضى، وبارك لنا في أوقاتنا وأعمالنا، واكتب لنا الخير كله."
+          }
+        ]
+      },
+      prayer: {
+        title: "مواقيت الصلاة",
+        items: [
+          {
+            subtitle: "المحافظة على الوقت",
+            text: "الصلاة عماد الدين وصلة العبد بربه؛ احرص على أدائها في وقتها والتهيؤ لها بطمأنينة."
+          },
+          {
+            subtitle: "الخشوع وحضور القلب",
+            text: "تذكر أنك تقف بين يدي الله تعالى، فاجعل صلاتك راحة لنفسك وجلاءً لهمومك."
+          },
+          {
+            subtitle: "أذكار ما بعد الصلاة",
+            text: "لا تعجل بالانصراف بعد التسليم، واذكر الله واستغفره فإن في ذلك بركة وسكينة."
+          }
+        ]
+      },
+      seerah: {
+        title: "السيرة النبوية",
+        items: [
+          {
+            subtitle: "الصدق والأمانة",
+            text: "عُرف النبي محمد ﷺ بالصدق والأمانة قبل البعثة وبعدها، فكانت سيرته مدرسة في الوفاء وحفظ العهد."
+          },
+          {
+            subtitle: "الصبر وحسن التدبير",
+            text: "واجه ﷺ الشدائد بصبر راسخ وحكمة بالغة، وجمع بين الأخذ بالأسباب والتوكل الكامل على الله."
+          },
+          {
+            subtitle: "الرحمة وحسن الخلق",
+            text: "كان ﷺ رحيماً بأهله وأصحابه والناس أجمعين، يبشّ في وجوههم ويواسيهم ويقضي حوائجهم."
+          }
+        ]
+      },
+      reminder: {
+        title: "التذكير اليومي",
+        items: [
+          {
+            subtitle: "مراقبة الله في السر والعلن",
+            text: "تذكر أن الله مطّلع عليك في كل لحظة، فاجعل نيتك خالصة لوجهه الكريم."
+          },
+          {
+            subtitle: "الكلمة الطيبة والرفق",
+            text: "الكلمة الطيبة صدقة، والرفق ما كان في شيء إلا زانه؛ فكن مفتاحاً للخير مغلاقاً للشر."
+          },
+          {
+            subtitle: "شكر النعم",
+            text: "استحضر نعم الله الظاهرة والباطنة واشكرها بالحمد والعمل الصالح لتدوم وتزيد."
+          }
+        ]
+      }
+    };
+
+    function showSection(key) {
+      const section = sectionsData[key];
+      if (!section) return;
+
+      let html = '<h2>' + section.title + '</h2>';
+      section.items.forEach(function(item) {
+        html +=
+          '<div class="item-box">' +
+            '<div class="item-title">' + item.subtitle + '</div>' +
+            '<div>' + item.text + '</div>' +
+          '</div>';
+      });
+
+      const contentBox = document.getElementById('content');
+      contentBox.innerHTML = html;
+      contentBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     if ("serviceWorker" in navigator) {
