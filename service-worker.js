@@ -1,4 +1,4 @@
-const CACHE_NAME = "rafeeq-aljundi-v3";
+const CACHE_NAME = "rafeeq-aljundi-v4";
 
 const FILES = [
   "./",
