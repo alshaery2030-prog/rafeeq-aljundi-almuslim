@@ -11,11 +11,12 @@
   "background_color": "#ffffff",
   "theme_color": "#14532d",
 "icons": [
-  {
-    "src": "./file_00000000a5288211aafba65d50a1f461.png",
-    "sizes": "512x512",
-    "type": "image/png",
-    "purpose": "any"
+  {{
+  "src": "./file_00000000a5288211aafba65d50a1f461~2.jpg",
+  "sizes": "512x512",
+  "type": "image/jpeg",
+  "purpose": "any"
+}
   }
 ]
 }
