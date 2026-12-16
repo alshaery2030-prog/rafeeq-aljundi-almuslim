@@ -2,138 +2,144 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
- <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./file_00000000a5288211aafba65d50a1f461.png">
-<meta name="theme-color" content="#14532d">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123d32">
-<title>رفيق الجندي المسلم</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f3f6f2;
- color:#18352b;
-}
-header{
- background:#123d32;
- color:white;
- padding:30px 18px;
- text-align:center;
- border-radius:0 0 25px 25px;
-}
-header h1{margin:5px;font-size:25px}
-header p{color:#d6e7dc}
-main{padding:18px;max-width:600px;margin:auto}
-.welcome{
- background:white;padding:18px;
- border-radius:16px;margin-bottom:20px;
- text-align:center;
-}
-h2{font-size:19px}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.card{
- background:white;
- padding:20px 10px;
- border-radius:15px;
- text-align:center;
- box-shadow:0 2px 8px #00000010;
- cursor:pointer;
-}
-.card .emoji{font-size:30px}
-.card h3{font-size:15px}
-button{
- background:#17634b;color:white;
- border:0;padding:12px 20px;
- border-radius:10px;font-size:16px;
- cursor:pointer;
-}
-#content{
- background:white;padding:20px;
- margin-top:20px;border-radius:15px;
- line-height:2;text-align:center;
-}
-footer{text-align:center;padding:25px;color:#60766a}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d32">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/jpeg" href="./1797430188943.jpg">
+  <link rel="apple-touch-icon" href="./1797430188943.jpg">
+  <title>رفيق الجندي المسلم</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f3f6f2;
+      color: #18352b;
+    }
+    header {
+      background: #123d32;
+      color: white;
+      padding: 30px 18px;
+      text-align: center;
+      border-radius: 0 0 25px 25px;
+    }
+    header h1 { margin: 5px; font-size: 25px; }
+    header p { color: #d6e7dc; }
+    main { padding: 18px; max-width: 600px; margin: auto; }
+    .welcome {
+      background: white;
+      padding: 18px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    h2 { font-size: 19px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: white;
+      padding: 20px 10px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px #00000010;
+      cursor: pointer;
+    }
+    .card .emoji { font-size: 30px; }
+    .card h3 { font-size: 15px; }
+    button {
+      background: #17634b;
+      color: white;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #content {
+      background: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 15px;
+      line-height: 2;
+      text-align: center;
+    }
+    footer { text-align: center; padding: 25px; color: #60766a; }
+  </style>
 </head>
 <body>
- <div style="text-align:center; padding:10px;">
-  <img src="./1797430188943.jpg"
-       alt="رفيق الجندي المسلم"
-       style="width:100%; max-width:500px; height:auto; display:block; margin:auto; border-radius:15px;">
-</div>
-<main>
-<div class="welcome">
-<h2>السلام عليكم ورحمة الله وبركاته</h2>
-<p>أهلاً بك في رفيق الجندي المسلم</p>
-<p>اجعل ذكر الله رفيقك في كل وقت.</p>
-</div>
+  <div style="text-align:center; padding:10px;">
+    <img src="./1797430188943.jpg"
+         alt="رفيق الجندي المسلم"
+         style="width:100%; max-width:500px; height:auto; display:block; margin:auto; border-radius:15px;">
+  </div>
 
-<h2>أقسام التطبيق</h2>
-<div class="grid">
-<div class="card" onclick="show('الأذكار','سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.')">
-<div class="emoji">📿</div>
-<h3>الأذكار</h3>
-</div>
-<div class="card" onclick="show('القرآن الكريم','القرآن الكريم نور القلوب وشفاء الصدور.')">
-<div class="emoji">📖</div>
-<h3>القرآن الكريم</h3>
-</div>
-<div class="card" onclick="show('الأدعية','اللهم احفظنا بحفظك، واكتب لنا الخير والتوفيق.')">
-<div class="emoji">🤲</div>
-<h3>الأدعية</h3>
-</div>
-<div class="card" onclick="show('الصلاة','حافظ على الصلوات في أوقاتها.')">
-<div class="emoji">🕌</div>
-<h3>مواقيت الصلاة</h3>
-</div>
-<div class="card" onclick="show('السيرة النبوية','تعرف على سيرة النبي محمد صلى الله عليه وسلم.')">
-<div class="emoji">🌟</div>
-<h3>السيرة النبوية</h3>
-</div>
-<div class="card" onclick="show('التذكير اليومي','لا تنس ذكر الله في كل أحوالك.')">
-<div class="emoji">🔔</div>
-<h3>التذكير اليومي</h3>
-</div>
-</div>
+  <main>
+    <div class="welcome">
+      <h2>السلام عليكم ورحمة الله وبركاته</h2>
+      <p>أهلاً بك في رفيق الجندي المسلم</p>
+      <p>اجعل ذكر الله رفيقك في كل وقت.</p>
+    </div>
 
-<div id="content">
-<h2>رسالة اليوم</h2>
-<p>ألا بذكر الله تطمئن القلوب.</p>
-</div>
-</main>
+    <h2>أقسام التطبيق</h2>
+    <div class="grid">
+      <div class="card" onclick="show('الأذكار','سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.')">
+        <div class="emoji">📿</div>
+        <h3>الأذكار</h3>
+      </div>
+      <div class="card" onclick="show('القرآن الكريم','القرآن الكريم نور القلوب وشفاء الصدور.')">
+        <div class="emoji">📖</div>
+        <h3>القرآن الكريم</h3>
+      </div>
+      <div class="card" onclick="show('الأدعية','اللهم احفظنا بحفظك، واكتب لنا الخير والتوفيق.')">
+        <div class="emoji">🤲</div>
+        <h3>الأدعية</h3>
+      </div>
+      <div class="card" onclick="show('الصلاة','حافظ على الصلوات في أوقاتها.')">
+        <div class="emoji">🕌</div>
+        <h3>مواقيت الصلاة</h3>
+      </div>
+      <div class="card" onclick="show('السيرة النبوية','تعرف على سيرة النبي محمد صلى الله عليه وسلم.')">
+        <div class="emoji">🌟</div>
+        <h3>السيرة النبوية</h3>
+      </div>
+      <div class="card" onclick="show('التذكير اليومي','لا تنس ذكر الله في كل أحوالك.')">
+        <div class="emoji">🔔</div>
+        <h3>التذكير اليومي</h3>
+      </div>
+    </div>
 
-<footer>
-رفيق الجندي المسلم © 2026
-</footer>
+    <div id="content">
+      <h2>رسالة اليوم</h2>
+      <p>ألا بذكر الله تطمئن القلوب.</p>
+    </div>
+  </main>
 
-<script>
-function show(title,text){
-document.getElementById('content').innerHTML=
-'<h2>'+title+'</h2><p>'+text+'</p>';
-window.scrollTo(0,document.body.scrollHeight);
-}
-</script>
- 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(function () {
-        console.log("تم تفعيل العمل دون إنترنت");
-      })
-      .catch(function (error) {
-        console.log("خطأ في التسجيل:", error);
+  <footer>
+    رفيق الجندي المسلم © 2026
+  </footer>
+
+  <script>
+    function show(title, text) {
+      document.getElementById('content').innerHTML =
+        '<h2>' + title + '</h2><p>' + text + '</p>';
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(function () {
+            console.log("تم تفعيل العمل دون إنترنت");
+          })
+          .catch(function (error) {
+            console.log("خطأ في التسجيل:", error);
+          });
       });
-  });
-}
-</script>
-
-</body> 
+    }
+  </script>
+</body>
 </html>
