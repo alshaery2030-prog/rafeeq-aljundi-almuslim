@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -26,7 +25,7 @@
     }
     header h1 { margin: 0 0 6px; font-size: 24px; }
     header p { margin: 0; color: #d6e7dc; font-size: 14px; }
-    main { padding: 18px; max-width: 640px; margin: auto; }
+    main { padding: 18px; max-width: 680px; margin: auto; }
     .welcome {
       background: white;
       padding: 18px;
@@ -64,7 +63,7 @@
       padding: 22px;
       margin-top: 22px;
       border-radius: 16px;
-      line-height: 1.9;
+      line-height: 2;
       text-align: right;
       box-shadow: 0 2px 10px #00000010;
       border-right: 5px solid #17634b;
@@ -87,6 +86,95 @@
       color: #17634b;
       margin-bottom: 4px;
       font-size: 15px;
+    }
+    .quran-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .quran-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    input[type="text"], select, button {
+      font-family: Tahoma, Arial, sans-serif;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #c5d6cb;
+      background: #ffffff;
+      color: #18352b;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: 2px solid #17634b33;
+      border-color: #17634b;
+    }
+    select {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 12px;
+      border: 1px solid #c5d6cb;
+      background: #f9fbf9;
+      color: #18352b;
+    }
+    button {
+      background: #17634b;
+      color: white;
+      border: 0;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #124d3a;
+    }
+    button.secondary-btn {
+      background: #e7f0ea;
+      color: #123d32;
+      border: 1px solid #c5d6cb;
+    }
+    button.secondary-btn:hover {
+      background: #d8e6dd;
+    }
+    .surah-header {
+      background: #edf5ef;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #123d32;
+      margin-bottom: 14px;
+      border: 1px solid #d4e4d9;
+    }
+    .quran-text {
+      font-size: 20px;
+      line-height: 2.3;
+      text-align: justify;
+      color: #122920;
+      background: #fcfdfb;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e6eee8;
+    }
+    .ayah-num {
+      display: inline-block;
+      color: #17634b;
+      font-weight: bold;
+      margin: 0 4px;
+      font-size: 16px;
+    }
+    .status-note {
+      font-size: 13px;
+      color: #4f6659;
+      margin-top: 10px;
+      text-align: center;
     }
     footer {
       text-align: center;
@@ -157,6 +245,21 @@
   </footer>
 
   <script>
+    const surahsList = [
+      "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+      "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
+      "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+      "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
+      "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
+      "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+      "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
+      "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
+      "التكوير", "الإنفطار", "المطففين", "إنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
+      "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
+      "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
+      "المسد", "الإخلاص", "الفلق", "الناس"
+    ];
+
     const sectionsData = {
       adhkar: {
         title: "الأذكار اليومية",
@@ -172,23 +275,6 @@
           {
             subtitle: "الاستغفار وطلب المغفرة",
             text: "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه؛ مفتاح للرزق وتفريج الهموم."
-          }
-        ]
-      },
-      quran: {
-        title: "القرآن الكريم",
-        items: [
-          {
-            subtitle: "الورد اليومي المنتظم",
-            text: "اجعل لك صفحات ثابتة تتلوها كل يوم، فقليل دائم خير من كثير منقطع، والقرآن نور في الدنيا وذخر في الآخرة."
-          },
-          {
-            subtitle: "التدبر والعمل",
-            text: "اقرأ بتأنٍ وتدبر، واسأل الله الهداية والفهم، واجعل ما تقرؤه حاضراً في أخلاقك ومعاملاتك."
-          },
-          {
-            subtitle: "الاستماع عند الانشغال",
-            text: "إذا لم يتيسر لك القراءة في لحظة ما، فاستمع إلى آيات من كتاب الله بإنصات وخشوع."
           }
         ]
       },
@@ -262,7 +348,194 @@
       }
     };
 
+    function normalizeArabic(str) {
+      return String(str || "")
+        .trim()
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .toLowerCase();
+    }
+
+    function buildSurahOptions(matches, preferredNum) {
+      return matches.map(function(item) {
+        const selected = item.number === preferredNum ? " selected" : "";
+        return '<option value="' + item.number + '"' + selected + '>' + item.number + '. سورة ' + item.name + '</option>';
+      }).join("");
+    }
+
+    function renderQuranSection() {
+      const savedSurah = Number(localStorage.getItem("lastReadSurah") || "1");
+      const allSurahs = surahsList.map(function(name, idx) {
+        return { number: idx + 1, name: name };
+      });
+
+      const contentBox = document.getElementById("content");
+      contentBox.innerHTML =
+        '<h2>القرآن الكريم - المصحف الكامل</h2>' +
+        '<div class="quran-search-row">' +
+          '<input type="text" id="surahSearchInput" placeholder="ابحث باسم السورة أو رقمها (مثال: الكهف أو 18)..." oninput="filterSurahs()">' +
+          '<button type="button" class="secondary-btn" onclick="clearSurahSearch()">مسح</button>' +
+        '</div>' +
+        '<div class="quran-controls">' +
+          '<select id="surahSelect" onchange="loadSurah(Number(this.value))">' + buildSurahOptions(allSurahs, savedSurah) + '</select>' +
+          '<button type="button" onclick="prevSurah()">السورة السابقة</button>' +
+          '<button type="button" onclick="nextSurah()">السورة التالية</button>' +
+        '</div>' +
+        '<div id="surahDisplay"><div class="status-note">جاري تحميل السورة...</div></div>';
+
+      contentBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      loadSurah(savedSurah);
+    }
+
+    function filterSurahs() {
+      const input = document.getElementById("surahSearchInput");
+      const select = document.getElementById("surahSelect");
+      if (!input || !select) return;
+
+      const rawQuery = input.value.trim();
+      const normQuery = normalizeArabic(rawQuery);
+      const currentSelected = Number(select.value) || 1;
+
+      const allSurahs = surahsList.map(function(name, idx) {
+        return { number: idx + 1, name: name };
+      });
+
+      if (!normQuery) {
+        select.innerHTML = buildSurahOptions(allSurahs, currentSelected);
+        return;
+      }
+
+      const matches = allSurahs.filter(function(item) {
+        const cleanQuery = normQuery.replace(/^سوره\s+/, "");
+        const normName = normalizeArabic(item.name);
+        return String(item.number) === cleanQuery || normName.includes(cleanQuery);
+      });
+
+      if (matches.length > 0) {
+        const nextNum = matches[0].number;
+        select.innerHTML = buildSurahOptions(matches, nextNum);
+        loadSurah(nextNum);
+      } else {
+        select.innerHTML = '<option value="">لا توجد سورة مطابقة للبحث</option>';
+      }
+    }
+
+    function clearSurahSearch() {
+      const input = document.getElementById("surahSearchInput");
+      const select = document.getElementById("surahSelect");
+      const savedSurah = Number(localStorage.getItem("lastReadSurah") || "1");
+      if (input) input.value = "";
+      const allSurahs = surahsList.map(function(name, idx) {
+        return { number: idx + 1, name: name };
+      });
+      if (select) {
+        select.innerHTML = buildSurahOptions(allSurahs, savedSurah);
+      }
+      loadSurah(savedSurah);
+    }
+
+    function prevSurah() {
+      const select = document.getElementById("surahSelect");
+      if (!select || !select.value) return;
+      const current = Number(select.value);
+      if (current > 1) {
+        const prevNum = current - 1;
+        if (!Array.from(select.options).some(function(o) { return Number(o.value) === prevNum; })) {
+          clearSurahSearch();
+        }
+        select.value = String(prevNum);
+        loadSurah(prevNum);
+      }
+    }
+
+    function nextSurah() {
+      const select = document.getElementById("surahSelect");
+      if (!select || !select.value) return;
+      const current = Number(select.value);
+      if (current < 114) {
+        const nextNum = current + 1;
+        if (!Array.from(select.options).some(function(o) { return Number(o.value) === nextNum; })) {
+          clearSurahSearch();
+        }
+        select.value = String(nextNum);
+        loadSurah(nextNum);
+      }
+    }
+
+    async function loadSurah(surahNumber) {
+      const display = document.getElementById("surahDisplay");
+      if (!display || !surahNumber) return;
+
+      localStorage.setItem("lastReadSurah", String(surahNumber));
+      const cacheKey = "quran_surah_uthmani_" + surahNumber;
+      const cachedRaw = localStorage.getItem(cacheKey);
+
+      if (cachedRaw) {
+        try {
+          const cachedData = JSON.parse(cachedRaw);
+          renderSurahVerses(cachedData, true);
+          return;
+        } catch (e) {
+          localStorage.removeItem(cacheKey);
+        }
+      }
+
+      display.innerHTML = '<div class="status-note">جاري جلب نص السورة من المصدر...</div>';
+
+      try {
+        const res = await fetch("https://api.alquran.cloud/v1/surah/" + surahNumber + "/quran-uthmani");
+        if (!res.ok) throw new Error("Network response was not ok");
+        const json = await res.json();
+        if (!json || !json.data || !Array.isArray(json.data.ayahs)) {
+          throw new Error("Invalid surah payload");
+        }
+
+        localStorage.setItem(cacheKey, JSON.stringify(json.data));
+        renderSurahVerses(json.data, false);
+      } catch (err) {
+        display.innerHTML =
+          '<div class="item-box">' +
+            '<div class="item-title">تعذر تحميل السورة حالياً</div>' +
+            '<div>يرجى التحقق من اتصال الإنترنت لتحميل السورة لأول مرة، علماً أن السور التي تفتحها تُحفظ تلقائياً للعودة إليها لاحقاً.</div>' +
+          '</div>';
+      }
+    }
+
+    function renderSurahVerses(surahData, fromCache) {
+      const display = document.getElementById("surahDisplay");
+      if (!display) return;
+
+      const surahName = surahData.name || ("سورة رقم " + surahData.number);
+      const revelationType = surahData.revelationType === "Meccan" ? "مكية" : "مدنية";
+      const ayahCount = surahData.ayahs.length;
+
+      let versesHtml = "";
+      surahData.ayahs.forEach(function(ayah) {
+        versesHtml +=
+          '<span>' + ayah.text + '</span>' +
+          '<span class="ayah-num">﴿' + ayah.numberInSurah + '﴾</span> ';
+      });
+
+      display.innerHTML =
+        '<div class="surah-header">' +
+          surahName + ' — ' + revelationType + ' — عدد آياتها: ' + ayahCount +
+        '</div>' +
+        '<div class="quran-text">' + versesHtml + '</div>' +
+        '<div class="status-note">' +
+          (fromCache ? 'معروضة من الذاكرة المحفوظة على جهازك' : 'تم حفظ السورة على جهازك لسهولة الوصول إليها') +
+        '</div>';
+    }
+
     function showSection(key) {
+      if (key === "quran") {
+        renderQuranSection();
+        return;
+      }
+
       const section = sectionsData[key];
       if (!section) return;
 
